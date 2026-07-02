@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap');
+
+@theme {
+  --font-sans: 'Nunito Sans', sans-serif;
+  --color-sage-50: #f2f7f5;
+  --color-sage-100: #daeae5;
+  --color-sage-500: #5B7B6F;
+  --color-sage-600: #4a6a5e;
+  --color-navy: #1A2332;
+}

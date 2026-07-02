@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>{title}</title>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <nav class="bg-navy text-white flex items-center justify-between px-6 py-4 shadow-md">
+    <a href="/" class="flex items-center gap-3">
+      <img src="/img/caringhearts_white.svg" alt="Caring Hearts" class="h-16 w-auto" />
+    </a>
+    <ul class="flex gap-6 text-sm font-semibold tracking-wide">
+      <li><a href="/" class="hover:text-sage-100 transition-colors">Home</a></li>
+      <li><a href="/contact" class="hover:text-sage-100 transition-colors">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="flex-1">
+    <slot />
+  </main>
+
+  <footer class="bg-navy text-white py-12 px-6">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-6 text-center">
+      <img src="/img/caringhearts_white.svg" alt="Caring Hearts" class="h-12 w-auto" />
+      <div class="text-slate-300 text-sm leading-relaxed">
+        <p class="font-semibold text-white mb-1">Locate Us</p>
+        <p>Level 1, Consultancy House<br />7 Bond Street<br />Dunedin</p>
+        <p class="mt-2">Phone: 022 127 8354</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script is:inline>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
