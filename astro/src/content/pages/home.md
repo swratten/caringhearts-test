@@ -1,19 +1,19 @@
 ---
 title: Caring Hearts - Counselling Services
-hero_heading: Counselling
+hero_heading: Counselling test
 hero_subtext: Individuals, Families & Couples Counselling in Dunedin, NZ
 services:
   - title: What to expect
-    description: "The key element of effective therapy is the engagement process. Sessions are generally around 50 minutes and conducted in accordance with the New Zealand Association of Counsellors' Code of Ethics."
+    description: The key element of effective therapy is the engagement process. Sessions are generally around 50 minutes and conducted in accordance with the New Zealand Association of Counsellors' Code of Ethics.
   - title: Family Therapy
-    description: "This covers parent/child/adolescent related issues and finding solutions by exploring the family dynamics. Past experience includes working as a therapist/case manager with the Child Adolescent Mental Health Service."
+    description: This covers parent/child/adolescent related issues and finding solutions by exploring the family dynamics. Past experience includes working as a therapist/case manager with the Child Adolescent Mental Health Service.
   - title: Couple Therapy
-    description: "Working with couples on effective communication so as to broaden their understanding of each other and further enrich relationships."
+    description: Working with couples on effective communication so as to broaden their understanding of each other and further enrich relationships.
   - title: Relaxation Therapy
-    description: "Relaxation techniques are introduced to enable better rest. These techniques have also been known to reduce anxiety, panic attacks and heart palpitations."
+    description: Relaxation techniques are introduced to enable better rest. These techniques have also been known to reduce anxiety, panic attacks and heart palpitations.
   - title: Workplace Coaching and Conflict Management
-    description: "EAP (Employee Assisted Provider)."
-mission: "Caring Hearts is committed to helping our clients make positive changes to their lives."
+    description: EAP (Employee Assisted Provider).
+mission: Caring Hearts is committed to helping our clients make positive changes to their lives.
 ---
 
 I have over 22 years of experience working as a therapist alongside individuals, families and couples, addressing a wide range of issues such as stress, trauma, anxiety, depression, workplace conflicts and challenges in relationships. I also offer provisional supervision.
