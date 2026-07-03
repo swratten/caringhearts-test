@@ -1,6 +1,6 @@
 ---
 title: Caring Hearts - Counselling Services
-hero_heading: Counselling test
+hero_heading: Counselling
 hero_subtext: Individuals, Families & Couples Counselling in Dunedin, NZ
 services:
   - title: What to expect
