@@ -1,0 +1,367 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import heroSunset from '../assets/images/hero-sunset.jpg';
+import handsReaching from '../assets/images/hands-reaching.jpg';
+import handsFamily from '../assets/images/hands-family.jpg';
+import { toTelHref } from '../utils/contact';
+
+const homeEntry = await getEntry('pages', 'home');
+if (!homeEntry) throw new Error('Missing src/content/pages/home.md');
+const { Content } = await render(homeEntry);
+
+const contactEntry = await getEntry('pages', 'contact');
+const contact = contactEntry?.data;
+
+const {
+  title,
+  meta_description,
+  hero_eyebrow = 'Private Practice · Dunedin, New Zealand',
+  hero_heading = 'Counselling',
+  hero_subtext = 'Individuals, Families & Couples Counselling in Dunedin, NZ',
+  about_heading = 'Experienced, grounded support tailored to you',
+  credentials = [],
+  modalities = [],
+  services = [],
+  mission = '',
+  faqs = [],
+} = homeEntry.data;
+
+const phone = contact?.phone ?? '022 127 8354';
+const email = contact?.email ?? 'shanti@caringhearts.co.nz';
+const location = contact?.location ?? 'Level 1, Consultancy House, 7 Bond Street, Dunedin 9016';
+---
+
+<BaseLayout title={title} description={meta_description}>
+  <!-- Hero -->
+  <section id="hero" class="relative overflow-hidden bg-forest">
+    <div class="absolute inset-0" aria-hidden="true">
+      <Picture
+        src={heroSunset}
+        formats={['avif', 'webp']}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest/92 via-forest/72 to-forest/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-forest/25"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20">
+      <div class="max-w-2xl">
+        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-sage-200 mb-5">
+          {hero_eyebrow}
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium text-linen leading-[1.12] tracking-[-0.02em] mb-6">
+          {hero_heading}
+        </h1>
+        <p class="text-base sm:text-lg lg:text-xl text-linen/85 leading-relaxed mb-9 max-w-xl">
+          {hero_subtext}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a
+            id="hero-cta-contact"
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-linen px-7 py-3.5 text-sm sm:text-base font-semibold text-forest shadow-sm hover:bg-sage-100 transition-colors"
+          >
+            Arrange an Appointment
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a
+            id="hero-cta-phone"
+            href={toTelHref(phone)}
+            class="inline-flex items-center justify-center rounded-full border border-linen/35 bg-forest/35 backdrop-blur-xs px-6 py-3.5 text-sm sm:text-base font-semibold text-linen hover:bg-linen/12 transition-colors"
+          >
+            Call {phone}
+          </a>
+        </div>
+      </div>
+
+      <!-- Quiet trust bar -->
+      <div class="mt-16 sm:mt-20 pt-7 border-t border-linen/18 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 text-linen">
+        <div>
+          <p class="font-serif text-lg sm:text-xl font-medium text-linen">22+ Years</p>
+          <p class="text-xs sm:text-sm text-linen/70 mt-0.5">Clinical counselling experience</p>
+        </div>
+        <div>
+          <p class="font-serif text-lg sm:text-xl font-medium text-linen">NZAC Member</p>
+          <p class="text-xs sm:text-sm text-linen/70 mt-0.5">Ethical, confidential practice</p>
+        </div>
+        <div>
+          <p class="font-serif text-lg sm:text-xl font-medium text-linen">BWRT® Level 1 &amp; 2</p>
+          <p class="text-xs sm:text-sm text-linen/70 mt-0.5">International BWRT Institute (UK)</p>
+        </div>
+        <div>
+          <p class="font-serif text-lg sm:text-xl font-medium text-linen">Central Dunedin</p>
+          <p class="text-xs sm:text-sm text-linen/70 mt-0.5">Consultancy House &amp; EAP provider</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Approach -->
+  <section id="about" class="bg-linen py-20 sm:py-28 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Editorial narrative -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-px w-8 bg-heart/70" aria-hidden="true"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">
+              About &amp; Approach
+            </span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-forest leading-[1.2] mb-8">
+            {about_heading}
+          </h2>
+
+          <div class="prose prose-lg max-w-none prose-p:text-ink-muted prose-p:leading-[1.82] prose-p:mb-5 prose-strong:text-forest">
+            <Content />
+          </div>
+        </div>
+
+        <!-- Visual + Credentials sidebar -->
+        <aside class="lg:col-span-5 space-y-6">
+          <figure class="overflow-hidden rounded-2xl surface-paper p-2">
+            <Picture
+              src={handsFamily}
+              formats={['avif', 'webp']}
+              widths={[480, 800]}
+              sizes="(min-width: 1024px) 440px, 100vw"
+              alt="Warm hands held gently together in natural sunlight"
+              class="w-full aspect-[4/3] object-cover rounded-xl"
+            />
+          </figure>
+
+          {(credentials.length > 0 || modalities.length > 0) && (
+            <div class="rounded-2xl bg-stone-warm border border-forest/8 p-7 space-y-6">
+              {credentials.length > 0 && (
+                <div>
+                  <h3 class="font-serif text-xl font-medium text-forest mb-4">
+                    Qualifications &amp; Affiliations
+                  </h3>
+                  <ul class="divide-y divide-forest/10">
+                    {credentials.map((cred) => (
+                      <li class="py-3 first:pt-0 last:pb-0">
+                        <p class="text-sm font-bold text-forest">{cred.label}</p>
+                        <p class="text-sm text-ink-muted leading-relaxed mt-0.5">{cred.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {modalities.length > 0 && (
+                <div class="pt-5 border-t border-forest/10">
+                  <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-sage-600 mb-3">
+                    Therapeutic Modalities
+                  </h3>
+                  <div class="flex flex-wrap gap-2">
+                    {modalities.map((mod) => (
+                      <span class="inline-block rounded-full bg-linen border border-forest/10 px-3.5 py-1.5 text-xs font-semibold text-forest/90">
+                        {mod}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Interlude -->
+  {mission && (
+    <section id="mission" class="relative overflow-hidden bg-forest py-20 sm:py-28">
+      <div class="absolute inset-0" aria-hidden="true">
+        <Picture
+          src={handsReaching}
+          formats={['avif', 'webp']}
+          widths={[768, 1280, 1920]}
+          sizes="100vw"
+          alt=""
+          class="w-full h-full object-cover object-center opacity-45"
+        />
+        <div class="absolute inset-0 bg-forest/75"></div>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <span class="block w-10 h-px bg-sage-200/75 mx-auto mb-5" aria-hidden="true"></span>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage-200 mb-5">
+          Our Mission
+        </p>
+        <blockquote class="font-serif italic text-2xl sm:text-3xl lg:text-[2.25rem] text-linen leading-[1.38] font-normal">
+          &ldquo;{mission}&rdquo;
+        </blockquote>
+      </div>
+    </section>
+  )}
+
+  <!-- Counselling Services -->
+  <section id="services" class="bg-stone-warm py-20 sm:py-28 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-12 sm:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="h-px w-8 bg-heart/70" aria-hidden="true"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">
+            How We Can Help
+          </span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-forest leading-[1.2] mb-4">
+          Counselling Services
+        </h2>
+        <p class="text-base sm:text-lg text-ink-muted leading-relaxed">
+          Every person's circumstances are unique. Sessions are thoughtfully paced around your goals, comfort, and lived experience.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+        {services.map((service, index) => (
+          <article class="surface-paper-interactive rounded-2xl p-7 sm:p-8 flex flex-col">
+            <span class="font-serif text-sm text-sage-500/80 mb-4" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="font-serif text-xl sm:text-[1.35rem] font-medium text-forest leading-snug mb-3.5">
+              {service.title}
+            </h3>
+            <p class="text-[15px] text-ink-muted leading-[1.75]">
+              {service.description}
+            </p>
+          </article>
+        ))}
+
+        <!-- Balanced invitation card -->
+        <article class="rounded-2xl bg-forest text-linen p-7 sm:p-8 flex flex-col justify-between shadow-md">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-200 block mb-4">
+              First Step
+            </span>
+            <h3 class="font-serif text-xl sm:text-[1.35rem] font-medium text-linen leading-snug mb-3.5">
+              Unsure which approach is right for you?
+            </h3>
+            <p class="text-[15px] text-linen/78 leading-[1.75]">
+              You don't need to have everything figured out before getting in touch. Reach out for a confidential conversation about how counselling or BWRT® might support you.
+            </p>
+          </div>
+          <div class="mt-7 pt-5 border-t border-linen/15">
+            <a
+              id="services-cta-contact"
+              href="/contact"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-sage-100 hover:text-white transition-colors group"
+            >
+              Contact Caring Hearts
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions -->
+  {faqs.length > 0 && (
+    <section id="faq" class="bg-linen py-20 sm:py-28 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-28">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="h-px w-8 bg-heart/70" aria-hidden="true"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">
+                Common Questions
+              </span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-forest leading-[1.2] mb-4">
+              What to know before you visit
+            </h2>
+            <p class="text-base text-ink-muted leading-relaxed mb-6">
+              Starting therapy often brings practical questions. If yours isn't answered here, feel free to call or email anytime.
+            </p>
+            <a
+              href="/contact"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-sage-600 hover:text-forest transition-colors"
+            >
+              Ask a question
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="lg:col-span-8 surface-paper rounded-2xl divide-y divide-forest/8">
+            {faqs.map((item, idx) => (
+              <details
+                id={`faq-item-${idx + 1}`}
+                class="faq-item group p-6 sm:p-7"
+                open={idx === 0}
+              >
+                <summary class="flex items-center justify-between gap-4 cursor-pointer select-none">
+                  <span class="font-serif text-lg sm:text-[1.15rem] font-medium text-forest group-hover:text-sage-600 transition-colors">
+                    {item.question}
+                  </span>
+                  <span
+                    class="faq-chevron shrink-0 w-8 h-8 rounded-full bg-stone-warm flex items-center justify-center text-forest transition-transform duration-200"
+                    aria-hidden="true"
+                  >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  </span>
+                </summary>
+                <p class="mt-4 pr-8 text-[15px] text-ink-muted leading-[1.78]">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Closing Invitation -->
+  <section id="closing-cta" class="bg-linen pb-20 sm:pb-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="rounded-3xl bg-sage-50 border border-sage-200/80 px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600 mb-3">
+            Ready when you are
+          </p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-forest leading-snug mb-3">
+            Take the first step in a calm, confidential setting
+          </h2>
+          <p class="text-base text-ink-muted leading-relaxed">
+            {location} &middot; Appointments available by phone or email.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+          <a
+            id="closing-cta-contact"
+            href="/contact"
+            class="inline-flex items-center justify-center rounded-full bg-forest px-7 py-3.5 text-sm sm:text-base font-semibold text-linen hover:bg-sage-700 transition-colors shadow-xs"
+          >
+            Contact &amp; Location
+          </a>
+          <a
+            id="closing-cta-email"
+            href={`mailto:${email}`}
+            class="inline-flex items-center justify-center rounded-full bg-white border border-forest/15 px-6 py-3.5 text-sm sm:text-base font-semibold text-forest hover:border-sage-500 transition-colors"
+          >
+            Email Shanti
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

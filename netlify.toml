@@ -1,5 +1,4 @@
 [build]
-  base    = "astro"
   command = "pnpm build"
   publish = "dist"
 

@@ -1,0 +1,171 @@
+---
+import { toTelHref } from '../utils/contact';
+
+interface Props {
+  phone?: string;
+}
+
+const { phone = '022 127 8354' } = Astro.props;
+const currentPath = Astro.url.pathname;
+const isContact = currentPath.startsWith('/contact');
+
+const navLinks = [
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Questions', href: '/#faq' },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 bg-linen/92 backdrop-blur-md border-b border-forest/8"
+>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+    <a
+      id="nav-logo"
+      href="/"
+      class="flex items-center gap-3 shrink-0 group"
+      aria-label="Caring Hearts Counselling Services — Home"
+    >
+      <img
+        src="/img/caringhearts.svg"
+        alt="Caring Hearts Counselling Services"
+        class="h-14 sm:h-15 w-auto transition-opacity duration-200 group-hover:opacity-85"
+      />
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+      <ul class="flex items-center gap-7 text-[15px] font-medium text-ink-muted">
+        {navLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="hover:text-forest transition-colors py-1"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="h-5 w-px bg-forest/12" aria-hidden="true"></div>
+
+      <div class="flex items-center gap-4">
+        <a
+          id="nav-phone-desktop"
+          href={toTelHref(phone)}
+          class="text-sm font-semibold text-sage-600 hover:text-forest transition-colors whitespace-nowrap"
+        >
+          {phone}
+        </a>
+        <a
+          id="nav-contact-cta"
+          href="/contact"
+          aria-current={isContact ? 'page' : undefined}
+          class:list={[
+            'inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition-all whitespace-nowrap',
+            isContact
+              ? 'bg-forest text-linen shadow-xs'
+              : 'bg-sage-600 text-linen hover:bg-forest shadow-xs',
+          ]}
+        >
+          Get in Touch
+        </a>
+      </div>
+    </nav>
+
+    <!-- Mobile controls -->
+    <div class="flex md:hidden items-center gap-3">
+      <a
+        id="nav-contact-mobile-quick"
+        href="/contact"
+        class="inline-flex items-center justify-center rounded-full bg-sage-600 px-4 py-2 text-xs font-semibold text-linen hover:bg-forest transition-colors"
+      >
+        Contact
+      </a>
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-forest/12 text-forest hover:bg-stone-warm transition-colors"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu drawer -->
+  <div
+    id="mobile-menu-panel"
+    class="hidden md:hidden border-t border-forest/8 bg-linen px-5 py-5 shadow-lg"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-ink hover:bg-stone-warm hover:text-forest transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/contact"
+        aria-current={isContact ? 'page' : undefined}
+        class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-ink hover:bg-stone-warm hover:text-forest transition-colors"
+      >
+        Contact & Appointments
+      </a>
+      <div class="mt-3 pt-4 border-t border-forest/10 flex flex-col gap-2 px-3">
+        <span class="text-xs uppercase tracking-wider text-ink-muted font-semibold">Call or Text</span>
+        <a
+          href={toTelHref(phone)}
+          class="text-base font-semibold text-sage-600 hover:text-forest"
+        >
+          {phone}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-menu-panel');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    if (!toggle || !panel || !iconOpen || !iconClose) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    panel.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

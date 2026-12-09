@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Caring Hearts Counselling"
+  description="The page you were looking for could not be found. Return to Caring Hearts Counselling Services in Dunedin."
+>
+  <section class="bg-linen py-24 sm:py-32">
+    <div class="max-w-xl mx-auto px-5 sm:px-8 text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600 mb-4">
+        Page not found
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium text-forest mb-5">
+        We couldn't find that page
+      </h1>
+      <p class="text-base sm:text-lg text-ink-muted leading-relaxed mb-9">
+        The link may have moved as part of our website update. You can return to the home page or reach out directly.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-linen hover:bg-sage-700 transition-colors"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center rounded-full border border-forest/20 px-7 py-3.5 text-sm font-semibold text-forest hover:bg-stone-warm transition-colors"
+        >
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
