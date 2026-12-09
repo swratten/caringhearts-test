@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import heroSunset from '../assets/images/hero-sunset.jpg';
 import { toTelHref } from '../utils/contact';
+import { withBase } from '../utils/url';
 
 interface Props {
   title: string;
@@ -61,8 +62,8 @@ const structuredData = {
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />

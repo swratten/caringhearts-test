@@ -1,5 +1,6 @@
 ---
 import { toMapsUrl, toTelHref } from '../utils/contact';
+import { withBase } from '../utils/url';
 
 interface Props {
   location?: string;
@@ -23,9 +24,9 @@ const year = new Date().getFullYear();
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
       <!-- Brand column -->
       <div class="md:col-span-5 space-y-5">
-        <a href="/" class="inline-block" aria-label="Caring Hearts Counselling Services">
+        <a href={withBase('/')} class="inline-block" aria-label="Caring Hearts Counselling Services">
           <img
-            src="/img/caringhearts_white.svg"
+            src={withBase('/img/caringhearts_white.svg')}
             alt="Caring Hearts Counselling Services"
             class="h-14 w-auto"
           />
@@ -43,10 +44,10 @@ const year = new Date().getFullYear();
           Navigation
         </h2>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/#about" class="text-linen/80 hover:text-white transition-colors">About &amp; Approach</a></li>
-          <li><a href="/#services" class="text-linen/80 hover:text-white transition-colors">Counselling Services</a></li>
-          <li><a href="/#faq" class="text-linen/80 hover:text-white transition-colors">Common Questions</a></li>
-          <li><a href="/contact" class="text-linen/80 hover:text-white transition-colors">Contact &amp; Appointments</a></li>
+          <li><a href={withBase('/#about')} class="text-linen/80 hover:text-white transition-colors">About &amp; Approach</a></li>
+          <li><a href={withBase('/#services')} class="text-linen/80 hover:text-white transition-colors">Counselling Services</a></li>
+          <li><a href={withBase('/#faq')} class="text-linen/80 hover:text-white transition-colors">Common Questions</a></li>
+          <li><a href={withBase('/contact')} class="text-linen/80 hover:text-white transition-colors">Contact &amp; Appointments</a></li>
         </ul>
       </div>
 

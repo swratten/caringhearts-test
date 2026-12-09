@@ -21,6 +21,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Configure site URL and base path
+        id: site_env
+        shell: bash
+        run: |
+          REPO_NAME="${{ github.event.repository.name }}"
+          OWNER="${{ github.repository_owner }}"
+          if [ -f "public/CNAME" ]; then
+            DOMAIN="$(tr -d '[:space:]' < public/CNAME)"
+            echo "ASTRO_SITE=https://${DOMAIN}" >> "$GITHUB_ENV"
+            echo "ASTRO_BASE=/" >> "$GITHUB_ENV"
+          elif [[ "$REPO_NAME" == *.github.io ]]; then
+            echo "ASTRO_SITE=https://${REPO_NAME}" >> "$GITHUB_ENV"
+            echo "ASTRO_BASE=/" >> "$GITHUB_ENV"
+          else
+            echo "ASTRO_SITE=https://${OWNER}.github.io" >> "$GITHUB_ENV"
+            echo "ASTRO_BASE=/${REPO_NAME}" >> "$GITHUB_ENV"
+          fi
+
       - name: Build Astro site
         uses: withastro/action@v3
         with:

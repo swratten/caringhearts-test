@@ -2,7 +2,7 @@ backend:
   name: github
   repo: swratten/caringhearts-test
   base_url: https://sveltia-cms-auth.s-wratten89.workers.dev
-  branch: redesign-prototype
+  branch: main
 
 media_folder: public/img
 public_folder: /img

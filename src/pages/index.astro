@@ -6,6 +6,7 @@ import heroSunset from '../assets/images/hero-sunset.jpg';
 import handsReaching from '../assets/images/hands-reaching.jpg';
 import handsFamily from '../assets/images/hands-family.jpg';
 import { toTelHref } from '../utils/contact';
+import { withBase } from '../utils/url';
 
 const homeEntry = await getEntry('pages', 'home');
 if (!homeEntry) throw new Error('Missing src/content/pages/home.md');
@@ -31,6 +32,7 @@ const {
 const phone = contact?.phone ?? '022 127 8354';
 const email = contact?.email ?? 'shanti@caringhearts.co.nz';
 const location = contact?.location ?? 'Level 1, Consultancy House, 7 Bond Street, Dunedin 9016';
+const contactHref = withBase('/contact');
 ---
 
 <BaseLayout title={title} description={meta_description}>
@@ -66,7 +68,7 @@ const location = contact?.location ?? 'Level 1, Consultancy House, 7 Bond Street
         <div class="flex flex-wrap items-center gap-3.5">
           <a
             id="hero-cta-contact"
-            href="/contact"
+            href={contactHref}
             class="inline-flex items-center justify-center gap-2 rounded-full bg-linen px-7 py-3.5 text-sm sm:text-base font-semibold text-forest shadow-sm hover:bg-sage-100 transition-colors"
           >
             Arrange an Appointment
@@ -255,7 +257,7 @@ const location = contact?.location ?? 'Level 1, Consultancy House, 7 Bond Street
           <div class="mt-7 pt-5 border-t border-linen/15">
             <a
               id="services-cta-contact"
-              href="/contact"
+              href={contactHref}
               class="inline-flex items-center gap-2 text-sm font-semibold text-sage-100 hover:text-white transition-colors group"
             >
               Contact Caring Hearts
@@ -288,7 +290,7 @@ const location = contact?.location ?? 'Level 1, Consultancy House, 7 Bond Street
               Starting therapy often brings practical questions. If yours isn't answered here, feel free to call or email anytime.
             </p>
             <a
-              href="/contact"
+              href={contactHref}
               class="inline-flex items-center gap-2 text-sm font-semibold text-sage-600 hover:text-forest transition-colors"
             >
               Ask a question
@@ -348,7 +350,7 @@ const location = contact?.location ?? 'Level 1, Consultancy House, 7 Bond Street
         <div class="flex flex-wrap items-center gap-3.5 shrink-0">
           <a
             id="closing-cta-contact"
-            href="/contact"
+            href={contactHref}
             class="inline-flex items-center justify-center rounded-full bg-forest px-7 py-3.5 text-sm sm:text-base font-semibold text-linen hover:bg-sage-700 transition-colors shadow-xs"
           >
             Contact &amp; Location
