@@ -1,6 +1,6 @@
 [build]
-  command = "hugo"
-  publish = "public"
+  command = "pnpm build"
+  publish = "dist"
 
 [build.environment]
-  HUGO_VERSION = "0.128.0"
+  NODE_VERSION = "22"

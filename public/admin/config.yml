@@ -1,0 +1,62 @@
+backend:
+  name: github
+  repo: swratten/caringhearts-test
+  base_url: https://sveltia-cms-auth.s-wratten89.workers.dev
+  branch: main
+
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home Page
+        file: src/content/pages/home.md
+        fields:
+          - { label: Page Title, name: title, widget: string }
+          - { label: SEO Description, name: meta_description, widget: text, required: false }
+          - { label: Hero Eyebrow, name: hero_eyebrow, widget: string, required: false }
+          - { label: Hero Heading, name: hero_heading, widget: string }
+          - { label: Hero Subtext, name: hero_subtext, widget: text }
+          - { label: About Section Heading, name: about_heading, widget: string, required: false }
+          - { label: About Text, name: body, widget: markdown }
+          - label: Credentials & Highlights
+            name: credentials
+            widget: list
+            required: false
+            fields:
+              - { label: Title, name: label, widget: string }
+              - { label: Detail, name: detail, widget: text }
+          - label: Therapy Modalities
+            name: modalities
+            widget: list
+            required: false
+            field: { label: Modality, name: modality, widget: string }
+          - label: Services
+            name: services
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+          - { label: Mission Statement, name: mission, widget: text }
+          - label: Frequently Asked Questions
+            name: faqs
+            widget: list
+            required: false
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }
+      - name: contact
+        label: Contact Page
+        file: src/content/pages/contact.md
+        fields:
+          - { label: Page Title, name: title, widget: string }
+          - { label: SEO Description, name: meta_description, widget: text, required: false }
+          - { label: Intro Text, name: intro_text, widget: text }
+          - { label: Location, name: location, widget: string }
+          - { label: Location Note, name: location_note, widget: text, required: false }
+          - { label: Phone, name: phone, widget: string }
+          - { label: Appointments, name: appointments, widget: string }
+          - { label: Email, name: email, widget: string }

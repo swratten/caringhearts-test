@@ -1,0 +1,97 @@
+---
+import { toMapsUrl, toTelHref } from '../utils/contact';
+import { withBase } from '../utils/url';
+
+interface Props {
+  location?: string;
+  phone?: string;
+  email?: string;
+  appointments?: string;
+}
+
+const {
+  location = 'Level 1, Consultancy House, 7 Bond Street, Dunedin 9016',
+  phone = '022 127 8354',
+  email = 'shanti@caringhearts.co.nz',
+  appointments = 'By appointment',
+} = Astro.props;
+
+const year = new Date().getFullYear();
+---
+
+<footer id="site-footer" class="bg-forest text-linen/85 border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand column -->
+      <div class="md:col-span-5 space-y-5">
+        <a href={withBase('/')} class="inline-block" aria-label="Caring Hearts Counselling Services">
+          <img
+            src={withBase('/img/caringhearts_white.svg')}
+            alt="Caring Hearts Counselling Services"
+            class="h-20 sm:h-22 w-auto"
+          />
+        </a>
+        <p class="text-sm leading-relaxed text-linen/70 max-w-sm">
+          Confidential counselling for individuals, families, and couples in central Dunedin.
+          Member of the New Zealand Association of Counsellors (NZAC) and Registered BWRT®
+          Practitioner (Level 1 &amp; 2).
+        </p>
+      </div>
+
+      <!-- Navigation column -->
+      <div class="md:col-span-3 space-y-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-sage-200">
+          Navigation
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href={withBase('/#about')} class="text-linen/80 hover:text-white transition-colors">About &amp; Approach</a></li>
+          <li><a href={withBase('/#services')} class="text-linen/80 hover:text-white transition-colors">Counselling Services</a></li>
+          <li><a href={withBase('/#faq')} class="text-linen/80 hover:text-white transition-colors">Common Questions</a></li>
+          <li><a href={withBase('/contact')} class="text-linen/80 hover:text-white transition-colors">Contact &amp; Appointments</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact column (sourced dynamically from contact.md) -->
+      <div class="md:col-span-4 space-y-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-sage-200">
+          Locate &amp; Contact Us
+        </h2>
+        <address class="not-italic space-y-2.5 text-sm text-linen/80 leading-relaxed">
+          <p>
+            <a
+              href={toMapsUrl(location)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white underline decoration-white/25 underline-offset-4 hover:decoration-white transition-colors"
+            >
+              {location}
+            </a>
+          </p>
+          <p>
+            <span class="text-linen/55">Phone:</span>{' '}
+            <a href={toTelHref(phone)} class="hover:text-white font-semibold transition-colors">
+              {phone}
+            </a>
+          </p>
+          <p>
+            <span class="text-linen/55">Email:</span>{' '}
+            <a href={`mailto:${email}`} class="hover:text-white transition-colors">
+              {email}
+            </a>
+          </p>
+          <p class="text-xs text-linen/60 pt-1">{appointments}</p>
+        </address>
+      </div>
+    </div>
+
+    <!-- Respectful NZ crisis support notice & copyright -->
+    <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-linen/60">
+      <p class="leading-relaxed">
+        Need urgent support in New Zealand? Free call or text <strong class="text-linen/90 font-semibold">1737</strong> anytime to talk with a trained counsellor, or call <strong class="text-linen/90 font-semibold">111</strong> in an emergency.
+      </p>
+      <p class="shrink-0">
+        &copy; {year} Caring Hearts Counselling Services
+      </p>
+    </div>
+  </div>
+</footer>

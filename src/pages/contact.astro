@@ -1,0 +1,215 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { toMapsUrl, toTelHref } from '../utils/contact';
+
+const entry = await getEntry('pages', 'contact');
+if (!entry) throw new Error('Missing src/content/pages/contact.md');
+
+const {
+  title,
+  meta_description,
+  intro_text = "We'd love to get in touch with you, feel free to contact us by:",
+  location = 'Level 1, Consultancy House, 7 Bond Street, Dunedin 9016',
+  location_note = 'Centrally located in the Dunedin Exchange precinct, with street parking and public transport nearby.',
+  phone = '022 127 8354',
+  appointments = 'Please contact us for appointment times',
+  email = 'shanti@caringhearts.co.nz',
+} = entry.data;
+
+const mapsUrl = toMapsUrl(location);
+const telHref = toTelHref(phone);
+---
+
+<BaseLayout title={title} description={meta_description}>
+  <!-- Page Header -->
+  <section class="bg-stone-warm border-b border-forest/8 py-16 sm:py-22">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="h-px w-8 bg-heart/70" aria-hidden="true"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">
+            Dunedin Practice
+          </span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl font-medium text-forest leading-[1.15] mb-5">
+          Contact &amp; Appointments
+        </h1>
+        <p class="text-lg text-ink-muted leading-relaxed">
+          {intro_text}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Contact Grid -->
+  <section class="bg-linen py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left: Contact Details & Map -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Phone -->
+            <div class="surface-paper-interactive rounded-2xl p-6 sm:p-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sage-600 mb-2">
+                Phone or Text
+              </p>
+              <a
+                id="contact-phone-link"
+                href={telHref}
+                class="font-serif text-2xl font-medium text-forest hover:text-sage-600 transition-colors block mb-2"
+              >
+                {phone}
+              </a>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                If I am with a client, please leave a brief message or text and I will return your call promptly.
+              </p>
+            </div>
+
+            <!-- Email -->
+            <div class="surface-paper-interactive rounded-2xl p-6 sm:p-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sage-600 mb-2">
+                Email
+              </p>
+              <a
+                id="contact-email-link"
+                href={`mailto:${email}?subject=Counselling%20Enquiry`}
+                class="font-serif text-[1.06rem] font-medium text-forest hover:text-sage-600 transition-colors break-words block mb-2"
+              >
+                {email}
+              </a>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Welcome for appointment requests, BWRT® enquiries, EAP referrals, or workplace workshops.
+              </p>
+            </div>
+
+            <!-- Appointments -->
+            <div class="surface-paper rounded-2xl p-6 sm:p-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sage-600 mb-2">
+                Appointments
+              </p>
+              <p class="font-serif text-lg font-medium text-forest mb-2">
+                Flexible Scheduling
+              </p>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                {appointments}
+              </p>
+            </div>
+
+            <!-- Location -->
+            <div class="surface-paper rounded-2xl p-6 sm:p-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sage-600 mb-2">
+                Practice Address
+              </p>
+              <p class="font-serif text-lg font-medium text-forest mb-2">
+                {location}
+              </p>
+              <a
+                id="contact-maps-link"
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-sage-600 hover:text-forest transition-colors"
+              >
+                Open in Google Maps
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Embedded Map of Consultancy House, 7 Bond St, Dunedin -->
+          <div class="surface-paper rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-forest/8 flex flex-wrap items-center justify-between gap-2 bg-stone-warm/50">
+              <div>
+                <h2 class="font-serif text-lg font-medium text-forest">Finding Consultancy House</h2>
+                <p class="text-xs text-ink-muted mt-0.5">{location_note}</p>
+              </div>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-sage-600 hover:text-forest underline underline-offset-4"
+              >
+                Directions
+              </a>
+            </div>
+            <iframe
+              title="Map showing Consultancy House, 7 Bond Street, Dunedin"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=170.4992%2C-45.8802%2C170.5062%2C-45.8762&layer=mapnik&marker=-45.87818%2C170.50268"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-72 border-0"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Right: Reassurance & Urgent Support -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl bg-forest text-linen p-7 sm:p-8 space-y-5 shadow-md">
+            <h2 class="font-serif text-2xl font-medium text-linen">
+              Reaching out is confidential
+            </h2>
+            <p class="text-[0.9375rem] text-linen/80 leading-[1.75]">
+              All enquiries and sessions are held in strict confidence in accordance with the New Zealand Association of Counsellors (NZAC) Code of Ethics.
+            </p>
+            <ul class="space-y-3 text-sm text-linen/85 pt-2 border-t border-linen/15">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage-200 mt-0.5" aria-hidden="true">&#10003;</span>
+                <span>Individual, couple, and family counselling (50-minute sessions)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage-200 mt-0.5" aria-hidden="true">&#10003;</span>
+                <span>Registered BWRT® Practitioner (Level 1 &amp; 2)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage-200 mt-0.5" aria-hidden="true">&#10003;</span>
+                <span>EAP referrals &amp; provisional supervision welcome</span>
+              </li>
+            </ul>
+            <div class="pt-3 flex flex-wrap gap-3">
+              <a
+                id="contact-card-email-btn"
+                href={`mailto:${email}?subject=Counselling%20Enquiry`}
+                class="inline-flex items-center justify-center rounded-full bg-linen px-6 py-3 text-sm font-semibold text-forest hover:bg-sage-100 transition-colors"
+              >
+                Send an Email
+              </a>
+              <a
+                id="contact-card-call-btn"
+                href={telHref}
+                class="inline-flex items-center justify-center rounded-full border border-linen/35 px-6 py-3 text-sm font-semibold text-linen hover:bg-linen/10 transition-colors"
+              >
+                Call {phone}
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-stone-warm border border-forest/10 p-7 space-y-3">
+            <h2 class="font-serif text-lg font-medium text-forest">
+              Need immediate crisis support?
+            </h2>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              Caring Hearts is an appointment-based private practice and cannot provide emergency crisis response. If you or someone you know needs urgent help in New Zealand:
+            </p>
+            <ul class="space-y-2 text-sm text-ink pt-1">
+              <li>
+                <strong class="font-semibold text-forest">1737 — Need to Talk?</strong>{' '}
+                <span class="text-ink-muted">Free call or text <a href="tel:1737" class="underline font-semibold text-sage-600">1737</a> (24/7)</span>
+              </li>
+              <li>
+                <strong class="font-semibold text-forest">Lifeline Aotearoa:</strong>{' '}
+                <span class="text-ink-muted">Call <a href="tel:0800543354" class="underline font-semibold text-sage-600">0800 543 354</a> or text 4357</span>
+              </li>
+              <li>
+                <strong class="font-semibold text-forest">Emergency:</strong>{' '}
+                <span class="text-ink-muted">Call <a href="tel:111" class="underline font-semibold text-sage-600">111</a></span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
